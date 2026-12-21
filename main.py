@@ -191,8 +191,6 @@ def process_data(df):
         "branchName",
         "branchCode",
         "invoiceNumber",
-      #  "invoiceDate",
-      #  "invoiceType",
         "directChargeAmount",
         "chargeAmount",
         "grossAmount",
@@ -205,10 +203,8 @@ def process_data(df):
         "status",
         "sessionLabel",
         "customerId",
-      #  "customerName",
         "Hour",
         "BusinessDate",
-      #  "date",
         "BusinessBrand",
         "Source",
         "Channel_Category"
@@ -299,7 +295,7 @@ def load_to_postgres(df):
                 Source,
                 Channel_Category
             )
-            FROM STDIN WITH (FORMAT CSV)
+            FROM STDIN WITH (FORMAT CSV, NULL '')
         """
 
         cursor.copy_expert(copy_query, buffer)
