@@ -28,7 +28,7 @@ TABLE_NAME = "public.sales"
 
 # 0 = Today
 # 1 = Yesterday
-LOAD_DAYS_AGO = 0
+LOAD_DAYS_AGO = 1
 
 LOAD_DATE = (
     datetime.today().date() - timedelta(days=LOAD_DAYS_AGO)
